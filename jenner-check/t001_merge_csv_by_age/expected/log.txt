@@ -1,0 +1,110 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample CSVs standing in for the two files the script imports */
+5          filename ins "insurance.csv";
+NOTE: Fileref INS assigned to insurance.csv.
+6          data _null_;
+7            file ins;
+8            put "Age,Gender,BMI,Children,Smoker,Charges";
+9            put "19,female,27.9,0,yes,16884.92";
+10           put "18,male,33.8,1,no,1725.55";
+11           put "28,male,33.0,3,no,4449.46";
+12           put "33,male,22.7,0,no,21984.47";
+13           put "32,male,28.9,0,no,3866.86";
+14           put "31,female,25.7,0,no,3756.62";
+15           put "46,female,33.4,1,no,8240.59";
+16           put "37,female,27.7,3,no,7281.51";
+17         run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref ins (/tmp/work/r_3b19a61f9278470590b4863aa5fb8f5d/insurance.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+18         filename ins clear;
+NOTE: Fileref INS cleared.
+19
+20         filename card "CardioGoodFitness.csv";
+NOTE: Fileref CARD assigned to CardioGoodFitness.csv.
+21         data _null_;
+22           file card;
+23           put "Product,Age,Gender,Education,MaritalStatus,Usage,Fitness,Income,Miles";
+24           put "TM195,18,Male,14,Single,3,4,29562,112";
+25           put "TM195,19,Male,15,Single,2,3,31836,75";
+26           put "TM195,19,Female,14,Partnered,4,3,30699,66";
+27           put "TM195,28,Male,14,Single,5,4,40932,85";
+28           put "TM498,31,Female,16,Partnered,2,3,45480,64";
+29           put "TM498,33,Male,18,Single,4,5,62500,150";
+30           put "TM798,37,Female,16,Partnered,4,5,68220,180";
+31           put "TM798,46,Female,16,Single,3,4,55000,120";
+32         run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref card (/tmp/work/r_3b19a61f9278470590b4863aa5fb8f5d/CardioGoodFitness.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+33         filename card clear;
+NOTE: Fileref CARD cleared.
+34
+35         /*importing the file to SAS*/
+36         PROC IMPORT OUT= WORK.Bright
+37                     DATAFILE= "insurance.csv"
+38                     DBMS=CSV REPLACE;
+39              GETNAMES=YES;
+40              DATAROW=2;
+41         run;
+NOTE: PROC IMPORT datafile=insurance.csv out=WORK.BRIGHT
+
+8 rows created in WORK.BRIGHT from insurance.csv.
+NOTE: WORK.BRIGHT data set was successfully created.
+42
+43
+44         	 PROC IMPORT OUT= WORK.Bright1
+45                     DATAFILE= "CardioGoodFitness.csv"
+46                     DBMS=CSV REPLACE;
+47              GETNAMES=YES;
+48              DATAROW=2;
+49         run;
+NOTE: PROC IMPORT datafile=CardioGoodFitness.csv out=WORK.BRIGHT1
+
+8 rows created in WORK.BRIGHT1 from CardioGoodFitness.csv.
+NOTE: WORK.BRIGHT1 data set was successfully created.
+50
+51
+52
+53
+54         /*Sorting Data*/
+55         proc sort data=Work.Bright; by Age; run;
+NOTE: PROC SORT data=WORK.BRIGHT
+
+NOTE: There were 8 observations read from the data set WORK.BRIGHT.
+NOTE: The data set WORK.BRIGHT has 8 observations and 6 variables.
+NOTE: PROC SORT statement used.
+56         proc sort data=Work.Bright1; by Age; run;
+NOTE: PROC SORT data=WORK.BRIGHT1
+
+NOTE: There were 8 observations read from the data set WORK.BRIGHT1.
+NOTE: The data set WORK.BRIGHT1 has 8 observations and 9 variables.
+NOTE: PROC SORT statement used.
+57
+58
+59         /*Merging data by Age Column*/
+60         data combined;
+61         merge Bright
+62         	  Bright1;
+63         by Age;
+64         run;
+NOTE: DATA WORK.COMBINED
+
+
+NOTE: There were 8 observations read from the data set WORK.BRIGHT.
+NOTE: There were 8 observations read from the data set WORK.BRIGHT1.
+NOTE: The data set WORK.COMBINED has 9 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

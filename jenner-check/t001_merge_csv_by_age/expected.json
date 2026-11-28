@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-11-28T09:11:06.116505Z",
+  "_captured_run_id": "r_3b19a61f9278470590b4863aa5fb8f5d",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "8 rows created in WORK.BRIGHT from insurance.csv.",
+    "8 rows created in WORK.BRIGHT1 from CardioGoodFitness.csv.",
+    "The data set WORK.COMBINED has 9 observations and 13 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
