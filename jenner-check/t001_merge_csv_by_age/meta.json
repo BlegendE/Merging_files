@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_merge_csv_by_age",
+  "source_file": "mergecsv.sas",
+  "source_blob_sha": "fb187a5e11860763de55b5cb20ba9dbdb709b07c",
+  "source_commit": "42d1691b468b9aa1c85813e78c7eac15e3ca9e1b",
+  "notes": "Two PROC IMPORT steps, two PROC SORTs and the DATA step merge by Age. The UNC paths point at bundled sample CSVs written by autoexec.sas; the final merge by Gender is not included."
+}
